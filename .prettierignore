@@ -1,0 +1,12 @@
+﻿node_modules
+.next
+out
+dist
+build
+coverage
+.env
+.env.local
+.env.production
+*.log
+.DS_Store
+storybook-static

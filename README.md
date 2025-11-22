@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# UI Career Hub - University of Ibadan
 
-## Getting Started
+A fullstack job discovery and management platform for University of Ibadan alumni and students.
 
-First, run the development server:
+## ðŸš€ Quick Start
 
-```bash
+\`\`\`bash
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your database credentials
+
+# Run database migrations
+npx prisma migrate dev
+
+# Generate Prisma Client
+npx prisma generate
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Run Storybook (in another terminal)
+npm run storybook
+\`\`\`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ðŸ“ Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- \`app/\` - Next.js App Router pages and API routes
+- \`components/\` - React components (UI, forms, jobs, layout)
+- \`lib/\` - Utilities, API client, auth config, database
+- \`hooks/\` - Custom React hooks
+- \`stores/\` - Zustand state management
+- \`types/\` - TypeScript type definitions
+- \`prisma/\` - Database schema and migrations
+- \`stories/\` - Storybook component stories
 
-## Learn More
+## ðŸ› ï¸ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend**: Next.js 16, React 19, TypeScript, Tailwind CSS v4
+- **UI**: shadcn/ui, Framer Motion, Lucide React
+- **State**: Zustand, TanStack Query
+- **Forms**: React Hook Form, Zod, Hookform Resolvers
+- **Backend**: Next.js API Routes, Prisma, PostgreSQL
+- **Auth**: NextAuth.js
+- **Testing**: Storybook
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ðŸ“ Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- \`npm run dev\` - Start development server
+- \`npm run build\` - Build for production
+- \`npm run start\` - Start production server
+- \`npm run lint\` - Run ESLint
+- \`npm run format\` - Format code with Prettier
+- \`npm run storybook\` - Start Storybook
 
-## Deploy on Vercel
+## ðŸ‘¥ User Roles
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Students**: Browse and apply for jobs
+- **Alumni**: Post jobs and manage applications (employer functionality)
+- **Admin**: Full system access
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ðŸ“š Documentation
+
+See [EXECUTION_PLAN.md](./EXECUTION_PLAN.md) for detailed project documentation.
+
+## ðŸ” Environment Variables
+
+See \`.env.example\` for required environment variables.
+
