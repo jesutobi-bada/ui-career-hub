@@ -3,7 +3,7 @@
  * Integrates with NextAuth.js to automatically add auth tokens to requests
  */
 
-import { getSession } from "next-auth/react"
+
 import { apiClient } from "./client"
 
 /**

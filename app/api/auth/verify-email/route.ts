@@ -6,6 +6,7 @@ import VerificationToken from "@/lib/db/models/VerificationToken"
 import { emailVerificationSchema } from "@/lib/validations/auth"
 import { encode } from "next-auth/jwt"
 import { authConfig } from "@/lib/auth/config"
+import { getAuthCookieName } from "@/lib/auth/get-token"
 
 export async function POST(request: NextRequest) {
   try {
@@ -93,11 +94,16 @@ export async function POST(request: NextRequest) {
       tokenData.role = user.role
     }
 
+    // Get the correct cookie name based on environment
+    const isProduction = process.env.NODE_ENV === "production"
+    const cookieName = getAuthCookieName()
+
     // Create JWT token using NextAuth's encode function
+    // CRITICAL: Salt must match the cookie name
     const token = await encode({
       token: tokenData,
       secret: process.env.NEXTAUTH_SECRET!,
-      salt: "authjs.session-token",
+      salt: cookieName, // CRITICAL: Salt must match the cookie name
       maxAge: 30 * 24 * 60 * 60, // 30 days
     })
 
@@ -117,23 +123,8 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     )
 
-    // Set NextAuth session cookie (similar to login route)
-    const isProduction = process.env.NODE_ENV === "production"
-    const cookieNames = isProduction
-      ? ["__Secure-authjs.session-token", "__Secure-next-auth.session-token"]
-      : ["authjs.session-token", "next-auth.session-token"]
-    
-    // Set the primary cookie name
-    response.cookies.set(cookieNames[0], token, {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 30 * 24 * 60 * 60, // 30 days
-    })
-    
-    // Also set the fallback cookie name for compatibility
-    response.cookies.set(cookieNames[1], token, {
+    // Set the session cookie with the correct name (similar to login route)
+    response.cookies.set(cookieName, token, {
       httpOnly: true,
       secure: isProduction,
       sameSite: "lax",

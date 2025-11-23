@@ -159,3 +159,4 @@ If issues persist, check Vercel function logs:
 - Cookie settings are automatically adjusted for production
 - Session strategy is JWT (stateless), so no database is needed for sessions
 
+
