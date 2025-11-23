@@ -21,15 +21,33 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    if (!process.env.NEXTAUTH_SECRET) {
+      console.error("NEXTAUTH_SECRET is not set in admin departments PUT")
+      return NextResponse.json({ error: "Server configuration error" }, { status: 500 })
+    }
+
+    // NextAuth v5 uses different cookie names in production vs development
+    const isProduction = process.env.NODE_ENV === "production"
+    const cookieName = isProduction
+      ? "__Secure-authjs.session-token"
+      : "authjs.session-token"
+
     const token = await getToken({
       req: request,
       secret: process.env.NEXTAUTH_SECRET,
+      cookieName: cookieName, // Explicitly specify cookie name to match login route
     })
 
     // Allow both admin and super-admin
     const isAdmin = token?.role === "admin" || token?.role === "super-admin"
     if (!token?.id || !isAdmin) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return NextResponse.json(
+        {
+          error: "Unauthorized",
+          message: token ? "Insufficient permissions" : "Authentication required",
+        },
+        { status: 401 }
+      )
     }
 
     const { id } = await params
@@ -98,15 +116,33 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    if (!process.env.NEXTAUTH_SECRET) {
+      console.error("NEXTAUTH_SECRET is not set in admin departments DELETE")
+      return NextResponse.json({ error: "Server configuration error" }, { status: 500 })
+    }
+
+    // NextAuth v5 uses different cookie names in production vs development
+    const isProduction = process.env.NODE_ENV === "production"
+    const cookieName = isProduction
+      ? "__Secure-authjs.session-token"
+      : "authjs.session-token"
+
     const token = await getToken({
       req: request,
       secret: process.env.NEXTAUTH_SECRET,
+      cookieName: cookieName, // Explicitly specify cookie name to match login route
     })
 
     // Allow both admin and super-admin
     const isAdmin = token?.role === "admin" || token?.role === "super-admin"
     if (!token?.id || !isAdmin) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+      return NextResponse.json(
+        {
+          error: "Unauthorized",
+          message: token ? "Insufficient permissions" : "Authentication required",
+        },
+        { status: 401 }
+      )
     }
 
     const { id } = await params
