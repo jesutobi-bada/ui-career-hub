@@ -85,6 +85,15 @@ export async function POST(request: NextRequest) {
 
     console.log("✅ Email verified, continuing with login for:", normalizedEmail)
 
+    // Check if admin account is active (only applies to admin/super-admin)
+    if ((user.role === "admin" || user.role === "super-admin") && user.isActive === false) {
+      console.log("Login attempt: Inactive admin account for email:", normalizedEmail)
+      return NextResponse.json(
+        { error: "This admin account has been deactivated. Please contact a super-admin." },
+        { status: 403 }
+      )
+    }
+
     // Create user object for JWT token
     const userForToken = {
       id: user._id.toString(),
@@ -114,15 +123,27 @@ export async function POST(request: NextRequest) {
       // Fallback: add id and role directly
       tokenData.id = user._id.toString()
       tokenData.role = user.role
+      tokenData.shouldChangePassword = user.shouldChangePassword || false
     }
 
-    // Create JWT token using NextAuth's encode function
+    const isProduction = process.env.NODE_ENV === "production"
+    
+    // Use the correct salt that matches the cookie name
+    // For production: __Secure-authjs.session-token
+    // For development: authjs.session-token
+    const cookieName = isProduction 
+      ? "__Secure-authjs.session-token"
+      : "authjs.session-token"
+
+    // Create JWT token using NextAuth's encode function with matching salt
     const token = await encode({
       token: tokenData,
       secret: process.env.NEXTAUTH_SECRET!,
-      salt: "authjs.session-token", // Required for NextAuth v5
+      salt: cookieName, // CRITICAL: Salt must match the cookie name
       maxAge: 30 * 24 * 60 * 60, // 30 days
     })
+
+    console.log("🔑 Token created with salt:", cookieName)
 
     // Set the session cookie
     const response = NextResponse.json({
@@ -136,17 +157,8 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    // Set NextAuth session cookie with the correct name
-    // NextAuth v5 uses "authjs.session-token" or "next-auth.session-token" depending on version
-    const isProduction = process.env.NODE_ENV === "production"
-    
-    // Try both cookie names - NextAuth v5 might use "authjs.session-token"
-    const cookieNames = isProduction
-      ? ["__Secure-authjs.session-token", "__Secure-next-auth.session-token"]
-      : ["authjs.session-token", "next-auth.session-token"]
-    
-    // Set the primary cookie name
-    response.cookies.set(cookieNames[0], token, {
+    // Set the session cookie with the correct name
+    response.cookies.set(cookieName, token, {
       httpOnly: true,
       secure: isProduction,
       sameSite: "lax",
@@ -154,24 +166,14 @@ export async function POST(request: NextRequest) {
       maxAge: 30 * 24 * 60 * 60, // 30 days
     })
     
-    // Also set the fallback cookie name for compatibility
-    response.cookies.set(cookieNames[1], token, {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 30 * 24 * 60 * 60, // 30 days
-    })
-    
-    console.log("Login successful for user:", user.email, "Cookie set:", cookieNames[0])
+    console.log("✅ Login successful for user:", user.email, "Cookie set:", cookieName)
 
     return response
   } catch (error: any) {
-    console.error("Login error:", error)
+    console.error("❌ Login error:", error)
     return NextResponse.json(
       { error: error.message || "An error occurred during login" },
       { status: 500 }
     )
   }
 }
-
