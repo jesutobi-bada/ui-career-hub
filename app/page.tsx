@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* Navigation */}
-      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between px-4">
+      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 bg-red-500">
+        <div className=" flex h-16 items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2 font-bold text-xl">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Briefcase className="h-5 w-5" />
@@ -32,7 +32,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b bg-gradient-to-br from-primary/5 via-background to-primary/5 py-20 md:py-32">
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
-        <div className="container relative z-10 px-4">
+        <div className="relative z-10 px-4">
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="mb-4" variant="secondary">
               <Sparkles className="mr-2 h-3 w-3" />
@@ -61,9 +61,9 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-32">
-        <div className="container px-4">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
+      <section className="py-20 md:py-32 mx-auto">
+        <div className="px-4">
+          <div className="mx-auto mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
               Everything You Need to Succeed
             </h2>
@@ -112,7 +112,7 @@ export default function Home() {
 
       {/* How It Works Section */}
       <section className="border-t bg-muted/30 py-20 md:py-32">
-        <div className="container px-4">
+        <div className=" px-4">
           <div className="mx-auto mb-16 max-w-2xl text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
               How It Works
@@ -164,7 +164,7 @@ export default function Home() {
 
       {/* Stats Section */}
       <section className="py-20 md:py-32">
-        <div className="container px-4">
+        <div className=" px-4">
           <div className="grid gap-8 md:grid-cols-3">
             {[
               {
@@ -207,7 +207,7 @@ export default function Home() {
 
       {/* CTA Section */}
       <section className="border-t bg-gradient-to-br from-primary/10 via-background to-primary/5 py-20 md:py-32">
-        <div className="container px-4">
+        <div className=" px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
               Ready to Start Your Career Journey?
@@ -229,7 +229,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t bg-muted/30 py-12">
-        <div className="container px-4">
+        <div className=" px-4">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
