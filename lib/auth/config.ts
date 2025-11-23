@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs"
 
 export const authConfig: NextAuthConfig = {
   secret: process.env.NEXTAUTH_SECRET,
+  trustHost: true,
   providers: [
     Credentials({
       name: "credentials",
@@ -63,6 +64,17 @@ export const authConfig: NextAuthConfig = {
       },
     }),
   ],
+  cookies: {
+    sessionToken: {
+      name: `next-auth.session-token`,
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: true // Always true for HTTPS
+      }
+    }
+  },
   pages: {
     signIn: "/login",
     signOut: "/",
