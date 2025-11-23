@@ -8,9 +8,15 @@ import type { NextRequest } from "next/server"
 
 /**
  * Get the correct cookie name based on environment
+ * Checks multiple sources to determine if we're in production
  */
 export function getAuthCookieName(): string {
-  const isProduction = process.env.NODE_ENV === "production"
+  // Check multiple indicators for production environment
+  const isProduction = 
+    process.env.NODE_ENV === "production" ||
+    process.env.VERCEL_ENV === "production" ||
+    process.env.VERCEL === "1"
+  
   return isProduction
     ? "__Secure-authjs.session-token"
     : "authjs.session-token"

@@ -4,6 +4,7 @@ import User from "@/lib/db/models/User"
 import bcrypt from "bcryptjs"
 import { encode } from "next-auth/jwt"
 import { authConfig } from "@/lib/auth/config"
+import { getAuthCookieName } from "@/lib/auth/get-token"
 
 /**
  * Manual login handler that bypasses NextAuth's signIn redirect behavior
@@ -126,14 +127,11 @@ export async function POST(request: NextRequest) {
       tokenData.shouldChangePassword = user.shouldChangePassword || false
     }
 
-    const isProduction = process.env.NODE_ENV === "production"
+    const isProduction = process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production" || process.env.VERCEL === "1"
     
-    // Use the correct salt that matches the cookie name
-    // For production: __Secure-authjs.session-token
-    // For development: authjs.session-token
-    const cookieName = isProduction 
-      ? "__Secure-authjs.session-token"
-      : "authjs.session-token"
+    // Use the utility function to get the correct cookie name
+    // This ensures consistency across all routes
+    const cookieName = getAuthCookieName()
 
     // Create JWT token using NextAuth's encode function with matching salt
     const token = await encode({

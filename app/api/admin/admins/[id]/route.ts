@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import User from "@/lib/db/models/User"
 import { handleApiError } from "@/lib/api-error-handler"
@@ -19,10 +19,7 @@ export async function GET(
 ) {
   const { id } = await params
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Only super-admin can view admin details
     if (!token?.id || token.role !== "super-admin") {
@@ -79,10 +76,7 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Only super-admin can update admins
     if (!token?.id || token.role !== "super-admin") {
@@ -172,10 +166,7 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Only super-admin can delete admins
     if (!token?.id || token.role !== "super-admin") {

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import Job from "@/lib/db/models/Job"
 import { handleApiError } from "@/lib/api-error-handler"
@@ -11,10 +11,7 @@ import { handleApiError } from "@/lib/api-error-handler"
  */
 export async function POST(request: NextRequest) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Allow unauthenticated requests if it's from a cron job (check for cron secret)
     const cronSecret = request.headers.get("x-cron-secret")

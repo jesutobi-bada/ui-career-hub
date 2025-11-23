@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import User from "@/lib/db/models/User"
 import Job from "@/lib/db/models/Job"
@@ -15,10 +15,7 @@ type TimePeriod = "day" | "week" | "month"
  */
 export async function GET(request: NextRequest) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     const isAdmin = token?.role === "admin" || token?.role === "super-admin"
     if (!token?.id || !isAdmin) {

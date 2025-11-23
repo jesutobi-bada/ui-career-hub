@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import type { LucideIcon } from "lucide-react"
+import { Eye, EyeOff } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -50,6 +51,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       error,
       helperText,
       id,
+      type,
       ...props
     },
     ref
@@ -58,6 +60,14 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     const inputId = id || generatedId
     const hasError = !!error || variant === "error"
     const displayVariant = hasError ? "error" : variant
+    
+    // Password visibility toggle state
+    const [showPassword, setShowPassword] = React.useState(false)
+    const isPasswordType = type === "password"
+    const actualType = isPasswordType && showPassword ? "text" : type || "text"
+    
+    // Determine if we should show password toggle
+    const showPasswordToggle = isPasswordType && !RightIcon
 
     return (
       <div className="w-full">
@@ -78,12 +88,12 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
           <input
             ref={ref}
             id={inputId}
-            type="text"
+            type={actualType}
             data-slot="text-input"
             className={cn(
               textInputVariants({ variant: displayVariant, size }),
               LeftIcon && "pl-9",
-              RightIcon && "pr-9",
+              (RightIcon || showPasswordToggle) && "pr-9",
               className
             )}
             aria-invalid={hasError}
@@ -96,6 +106,25 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
             <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
               <RightIcon className="size-4" aria-hidden="true" />
             </div>
+          )}
+          {showPasswordToggle && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                setShowPassword(!showPassword)
+              }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-sm cursor-pointer"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              tabIndex={0}
+            >
+              {showPassword ? (
+                <EyeOff className="size-4" aria-hidden="true" />
+              ) : (
+                <Eye className="size-4" aria-hidden="true" />
+              )}
+            </button>
           )}
         </div>
         {error && (

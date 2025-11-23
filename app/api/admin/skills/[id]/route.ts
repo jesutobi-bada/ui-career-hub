@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import Skill from "@/lib/db/models/Skill"
 import { handleApiError } from "@/lib/api-error-handler"
@@ -20,10 +20,7 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Allow both admin and super-admin
     const isAdmin = token?.role === "admin" || token?.role === "super-admin"
@@ -93,10 +90,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Allow both admin and super-admin
     const isAdmin = token?.role === "admin" || token?.role === "super-admin"

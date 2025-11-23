@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import User from "@/lib/db/models/User"
 import bcrypt from "bcryptjs"
@@ -28,10 +28,7 @@ const createAdminSchema = z.object({
  */
 export async function POST(request: NextRequest) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     // Only allow super-admin to create other admins
     if (!token?.id || token.role !== "super-admin") {
