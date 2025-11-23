@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
-import { authConfig } from "@/lib/auth/config"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import User from "@/lib/db/models/User"
 import StudentProfile from "@/lib/db/models/StudentProfile"
@@ -13,10 +12,7 @@ import { handleApiError } from "@/lib/api-error-handler"
  */
 export async function GET(request: NextRequest) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     if (!token?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -69,10 +65,7 @@ export async function GET(request: NextRequest) {
  */
 export async function PUT(request: NextRequest) {
   try {
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-    })
+    const token = await getAuthToken(request)
 
     if (!token?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })

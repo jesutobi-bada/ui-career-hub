@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { getToken } from "next-auth/jwt"
+import { getAuthCookieName } from "@/lib/auth/get-token"
 
 export async function middleware(request: NextRequest) {
+  const cookieName = getAuthCookieName()
   const token = await getToken({
     req: request,
     secret: process.env.NEXTAUTH_SECRET,
+    cookieName: cookieName,
   })
 
   const { pathname } = request.nextUrl

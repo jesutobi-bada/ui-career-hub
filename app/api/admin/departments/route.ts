@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getToken } from "next-auth/jwt"
+import { getAuthToken } from "@/lib/auth/get-token"
 import { connectDB } from "@/lib/db/connect"
 import Department from "@/lib/db/models/Department"
 import { handleApiError } from "@/lib/api-error-handler"
@@ -18,22 +18,7 @@ const departmentSchema = z.object({
  */
 export async function GET(request: NextRequest) {
   try {
-    if (!process.env.NEXTAUTH_SECRET) {
-      console.error("NEXTAUTH_SECRET is not set in admin departments GET")
-      return NextResponse.json({ error: "Server configuration error" }, { status: 500 })
-    }
-
-    // NextAuth v5 uses different cookie names in production vs development
-    const isProduction = process.env.NODE_ENV === "production"
-    const cookieName = isProduction
-      ? "__Secure-authjs.session-token"
-      : "authjs.session-token"
-
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-      cookieName: cookieName, // Explicitly specify cookie name to match login route
-    })
+    const token = await getAuthToken(request)
 
     // Log token info for debugging
     if (!token) {
@@ -130,22 +115,7 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    if (!process.env.NEXTAUTH_SECRET) {
-      console.error("NEXTAUTH_SECRET is not set in admin departments POST")
-      return NextResponse.json({ error: "Server configuration error" }, { status: 500 })
-    }
-
-    // NextAuth v5 uses different cookie names in production vs development
-    const isProduction = process.env.NODE_ENV === "production"
-    const cookieName = isProduction
-      ? "__Secure-authjs.session-token"
-      : "authjs.session-token"
-
-    const token = await getToken({
-      req: request,
-      secret: process.env.NEXTAUTH_SECRET,
-      cookieName: cookieName, // Explicitly specify cookie name to match login route
-    })
+    const token = await getAuthToken(request)
 
     // Log token info for debugging
     if (!token) {
