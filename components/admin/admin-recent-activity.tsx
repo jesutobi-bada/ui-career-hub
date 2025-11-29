@@ -47,7 +47,7 @@ export function AdminRecentActivity() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {[1, 2, 3].map((i) => (
           <Card key={i}>
             <CardHeader>
@@ -84,7 +84,7 @@ export function AdminRecentActivity() {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
       {/* Recent Jobs */}
       <Card>
         <CardHeader>

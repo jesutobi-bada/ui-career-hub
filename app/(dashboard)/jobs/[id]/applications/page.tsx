@@ -31,6 +31,7 @@ import { Label } from "@/components/ui/label"
 import { formatDistanceToNow } from "date-fns"
 import { toast } from "sonner"
 import { useJob } from "@/lib/api/hooks/job"
+import GoBackButton from "@/components/custom/go-back"
 
 export default function JobApplicationsPage() {
   const params = useParams()
@@ -131,31 +132,27 @@ export default function JobApplicationsPage() {
   const pagination = applicationsData?.pagination
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => router.back()}>
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
-        <div className="flex-1">
-          <h1 className="text-3xl font-bold">Applications</h1>
-          <p className="text-muted-foreground">
-            {jobData?.job?.title || "Loading..."}
-          </p>
-        </div>
+    <div className="space-y-4 sm:space-y-6 px-2 sm:px-0">
+      <GoBackButton href="/jobs" />
+      <div className="space-y-1">
+        <h1 className="text-xl sm:text-2xl font-bold">Applications</h1>
+        <p className="text-xs sm:text-sm md:text-base text-muted-foreground">
+          View the applications for your job posting.
+        </p>
       </div>
 
       <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
+        <CardHeader className="p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <CardTitle>Applicants</CardTitle>
-              <CardDescription>
+              <CardTitle className="text-lg sm:text-xl">Applicants</CardTitle>
+              <CardDescription className="text-xs sm:text-sm">
                 {pagination?.total || 0} total application{pagination?.total !== 1 ? "s" : ""}
               </CardDescription>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-[180px]">
+                <SelectTrigger className="w-full sm:w-[180px]">
                   <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -171,6 +168,7 @@ export default function JobApplicationsPage() {
               </Select>
               <Button
                 variant="outline"
+                className="w-full sm:w-auto"
                 onClick={async () => {
                   try {
                     const response = await axios.get(`/api/admin/exports?type=applications&format=csv&jobId=${jobId}`, {
@@ -190,110 +188,122 @@ export default function JobApplicationsPage() {
                 }}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Export
+                <span className="hidden sm:inline">Export</span>
+                <span className="sm:hidden">Export CSV</span>
               </Button>
             </div>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 sm:p-6 pt-0">
           {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Loading applications...</div>
+            <div className="text-center py-8 text-sm sm:text-base text-muted-foreground">Loading applications...</div>
           ) : applications.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
+            <div className="text-center py-8 text-sm sm:text-base text-muted-foreground">
               No applications found
             </div>
           ) : (
             <>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Applicant</TableHead>
-                    <TableHead>Department</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Applied</TableHead>
-                    <TableHead>Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {applications.map((app: any) => (
-                    <TableRow key={app.id}>
-                      <TableCell>
-                        <div className="flex items-center gap-3">
-                          <Avatar>
-                            <AvatarImage src={app.applicant.image || undefined} />
-                            <AvatarFallback>
-                              {app.applicant.name.split(" ").map((n: string) => n[0]).join("")}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <p className="font-medium">{app.applicant.name}</p>
-                            <p className="text-sm text-muted-foreground">{app.applicant.email}</p>
-                          </div>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        {app.applicant.department || "-"}
-                        {app.applicant.graduationYear && ` (${app.applicant.graduationYear})`}
-                      </TableCell>
-                      <TableCell>
-                        <Badge className={getStatusColor(app.status)} variant="secondary">
-                          {app.status.replace("-", " ")}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
-                        {formatDistanceToNow(new Date(app.submittedAt), { addSuffix: true })}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setSelectedApplication(app)}
-                          >
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                          {app.status === "awaiting-acceptance" || app.status === "offer-accepted" || app.status === "offer-rejected" ? (
-                            <Badge className={getStatusColor(app.status)} variant="secondary">
-                              {app.status === "awaiting-acceptance" ? "Awaiting Acceptance" : app.status.replace("-", " ")}
-                            </Badge>
-                          ) : (
-                            <Select
-                              value={app.status}
-                              onValueChange={(value) => {
-                                if (value === "awaiting-acceptance") {
-                                  handleAcceptClick(app)
-                                } else {
-                                  updateApplicationStatus.mutate({ id: app.id, status: value })
-                                }
-                              }}
-                            >
-                              <SelectTrigger className="w-[140px]">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="pending">Pending</SelectItem>
-                                <SelectItem value="under-review">Under Review</SelectItem>
-                                <SelectItem value="shortlisted">Shortlisted</SelectItem>
-                                <SelectItem value="awaiting-acceptance">Send Offer</SelectItem>
-                                <SelectItem value="rejected">Rejected</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          )}
-                        </div>
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="min-w-[200px]">Applicant</TableHead>
+                      <TableHead className="hidden sm:table-cell">Department</TableHead>
+                      <TableHead className="min-w-[120px]">Status</TableHead>
+                      <TableHead className="hidden md:table-cell min-w-[120px]">Applied</TableHead>
+                      <TableHead className="min-w-[140px]">Actions</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {applications.map((app: any) => (
+                      <TableRow key={app.id}>
+                        <TableCell className="min-w-[200px]">
+                          <div className="flex items-center gap-2 sm:gap-3">
+                            <Avatar className="h-8 w-8 sm:h-10 sm:w-10 shrink-0">
+                              <AvatarImage src={app.applicant.image || undefined} />
+                              <AvatarFallback className="text-xs">
+                                {app.applicant.name.split(" ").map((n: string) => n[0]).join("")}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div className="min-w-0 flex-1">
+                              <p className="font-medium text-sm sm:text-base truncate">{app.applicant.name}</p>
+                              <p className="text-xs sm:text-sm text-muted-foreground truncate">{app.applicant.email}</p>
+                              <p className="text-xs sm:hidden text-muted-foreground mt-0.5">
+                                {app.applicant.department || "-"}
+                                {app.applicant.graduationYear && ` (${app.applicant.graduationYear})`}
+                              </p>
+                            </div>
+                          </div>
+                        </TableCell>
+                        <TableCell className="hidden sm:table-cell">
+                          {app.applicant.department || "-"}
+                          {app.applicant.graduationYear && ` (${app.applicant.graduationYear})`}
+                        </TableCell>
+                        <TableCell className="min-w-[120px]">
+                          <Badge className={`${getStatusColor(app.status)} text-xs`} variant="secondary">
+                            {app.status.replace("-", " ")}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="hidden md:table-cell text-xs sm:text-sm text-muted-foreground min-w-[120px]">
+                          {formatDistanceToNow(new Date(app.submittedAt), { addSuffix: true })}
+                        </TableCell>
+                        <TableCell className="min-w-[140px]">
+                          <div className="flex items-center gap-1.5 sm:gap-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-8 w-8 p-0"
+                              onClick={() => setSelectedApplication(app)}
+                            >
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                            {app.status === "awaiting-acceptance" || app.status === "offer-accepted" || app.status === "offer-rejected" ? (
+                              <Badge className={`${getStatusColor(app.status)} text-xs whitespace-nowrap`} variant="secondary">
+                                {app.status === "awaiting-acceptance" ? "Awaiting" : app.status.replace("-", " ")}
+                              </Badge>
+                            ) : (
+                              <Select
+                                value={app.status}
+                                onValueChange={(value) => {
+                                  if (value === "awaiting-acceptance") {
+                                    handleAcceptClick(app)
+                                  } else {
+                                    updateApplicationStatus.mutate({ id: app.id, status: value })
+                                  }
+                                }}
+                              >
+                                <SelectTrigger className="w-[120px] sm:w-[140px] h-8 text-xs sm:text-sm">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="pending">Pending</SelectItem>
+                                  <SelectItem value="under-review">Under Review</SelectItem>
+                                  <SelectItem value="shortlisted">Shortlisted</SelectItem>
+                                  <SelectItem value="awaiting-acceptance">Send Offer</SelectItem>
+                                  <SelectItem value="rejected">Rejected</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            )}
+                          </div>
+                          <p className="text-xs md:hidden text-muted-foreground mt-1">
+                            {formatDistanceToNow(new Date(app.submittedAt), { addSuffix: true })}
+                          </p>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
               {pagination && pagination.pages > 1 && (
-                <div className="flex items-center justify-between mt-4">
-                  <p className="text-sm text-muted-foreground">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4 pt-4 border-t">
+                  <p className="text-xs sm:text-sm text-muted-foreground">
                     Page {pagination.page} of {pagination.pages}
                   </p>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 w-full sm:w-auto">
                     <Button
                       variant="outline"
                       size="sm"
+                      className="flex-1 sm:flex-initial"
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       disabled={page === 1}
                     >
@@ -302,6 +312,7 @@ export default function JobApplicationsPage() {
                     <Button
                       variant="outline"
                       size="sm"
+                      className="flex-1 sm:flex-initial"
                       onClick={() => setPage((p) => Math.min(pagination.pages, p + 1))}
                       disabled={page === pagination.pages}
                     >
@@ -317,27 +328,27 @@ export default function JobApplicationsPage() {
 
       {/* Application Detail Dialog */}
       <Dialog open={!!selectedApplication} onOpenChange={() => setSelectedApplication(null)}>
-        <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto w-[95vw] sm:w-full">
           <DialogHeader>
-            <DialogTitle>Application Details</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-lg sm:text-xl">Application Details</DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm">
               Review applicant information and documents
             </DialogDescription>
           </DialogHeader>
           {selectedApplication && (
             <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <Avatar className="h-16 w-16">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <Avatar className="h-12 w-12 sm:h-16 sm:w-16 shrink-0">
                   <AvatarImage src={selectedApplication.applicant.image || undefined} />
-                  <AvatarFallback>
+                  <AvatarFallback className="text-sm sm:text-base">
                     {selectedApplication.applicant.name.split(" ").map((n: string) => n[0]).join("")}
                   </AvatarFallback>
                 </Avatar>
-                <div>
-                  <h3 className="font-semibold text-lg">{selectedApplication.applicant.name}</h3>
-                  <p className="text-sm text-muted-foreground">{selectedApplication.applicant.email}</p>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-base sm:text-lg truncate">{selectedApplication.applicant.name}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground truncate">{selectedApplication.applicant.email}</p>
                   {selectedApplication.applicant.department && (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground truncate">
                       {selectedApplication.applicant.department}
                       {selectedApplication.applicant.graduationYear && ` • Class of ${selectedApplication.applicant.graduationYear}`}
                     </p>
@@ -346,15 +357,16 @@ export default function JobApplicationsPage() {
               </div>
               {selectedApplication.coverLetter && (
                 <div>
-                  <h4 className="font-semibold mb-2">Cover Letter</h4>
-                  <p className="text-sm whitespace-pre-wrap">{selectedApplication.coverLetter}</p>
+                  <h4 className="font-semibold text-sm sm:text-base mb-2">Cover Letter</h4>
+                  <p className="text-xs sm:text-sm whitespace-pre-wrap break-words">{selectedApplication.coverLetter}</p>
                 </div>
               )}
               {selectedApplication.resumeUrl && (
                 <div>
-                  <h4 className="font-semibold mb-2">Resume</h4>
+                  <h4 className="font-semibold text-sm sm:text-base mb-2">Resume</h4>
                   <Button
                     variant="outline"
+                    className="w-full sm:w-auto"
                     onClick={() => window.open(selectedApplication.resumeUrl, "_blank")}
                   >
                     <FileText className="h-4 w-4 mr-2" />
@@ -364,12 +376,13 @@ export default function JobApplicationsPage() {
               )}
               {selectedApplication.documents && selectedApplication.documents.length > 0 && (
                 <div>
-                  <h4 className="font-semibold mb-2">Additional Documents</h4>
+                  <h4 className="font-semibold text-sm sm:text-base mb-2">Additional Documents</h4>
                   <div className="space-y-2">
                     {selectedApplication.documents.map((doc: string, index: number) => (
                       <Button
                         key={index}
                         variant="outline"
+                        className="w-full sm:w-auto"
                         onClick={() => window.open(doc, "_blank")}
                       >
                         <FileText className="h-4 w-4 mr-2" />
@@ -386,19 +399,19 @@ export default function JobApplicationsPage() {
 
       {/* Send Offer Dialog */}
       <Dialog open={acceptDialogOpen} onOpenChange={setAcceptDialogOpen}>
-        <DialogContent>
+        <DialogContent className="w-[95vw] sm:w-full">
           <DialogHeader>
-            <DialogTitle>Send Job Offer</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-lg sm:text-xl">Send Job Offer</DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm">
               Send an offer to this applicant. You can optionally include a salary offer.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="offerSalary">Salary Offer (Optional)</Label>
-              <div className="flex items-center gap-2">
+              <Label htmlFor="offerSalary" className="text-sm">Salary Offer (Optional)</Label>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <Select value={offerCurrency} onValueChange={setOfferCurrency}>
-                  <SelectTrigger className="w-[100px]">
+                  <SelectTrigger className="w-full sm:w-[100px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -416,6 +429,7 @@ export default function JobApplicationsPage() {
                   onChange={(e) => setOfferSalary(e.target.value)}
                   min="0"
                   step="0.01"
+                  className="flex-1"
                 />
               </div>
               <p className="text-xs text-muted-foreground">
@@ -423,11 +437,11 @@ export default function JobApplicationsPage() {
               </p>
             </div>
           </div>
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setAcceptDialogOpen(false)}>
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
+            <Button variant="outline" className="w-full sm:w-auto" onClick={() => setAcceptDialogOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={confirmAccept}>
+            <Button className="w-full sm:w-auto" onClick={confirmAccept}>
               Send Offer
             </Button>
           </div>

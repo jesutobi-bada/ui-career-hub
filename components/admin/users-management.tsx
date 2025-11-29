@@ -24,7 +24,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -71,11 +71,6 @@ export function UsersManagement() {
       lastName: "",
     },
   })
-
-
-  const getUserInitials = (firstName: string, lastName: string) => {
-    return `${firstName[0]}${lastName[0]}`.toUpperCase()
-  }
 
   // Create mutation hooks for each admin (we'll create them dynamically)
   const handleToggleActive = React.useCallback(async (userId: string, currentStatus: boolean, isAdmin: boolean = false) => {
@@ -142,29 +137,22 @@ export function UsersManagement() {
     }
 
     return (
-      <div className="space-y-2">
+      <div className="space-y-2 sm:space-y-2">
         {users.map((user) => (
           <div
             key={user.id}
-            className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors"
+            className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 p-2.5 sm:p-4 border rounded-lg hover:bg-accent/50 transition-colors"
           >
-            <div className="flex items-center gap-4 flex-1">
-              <Avatar className="h-10 w-10">
-                <AvatarImage src={user.image || undefined} alt={`${user.firstName} ${user.lastName}`} />
-                <AvatarFallback>
-                  {getUserInitials(user.firstName, user.lastName)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold">
+            <div className="flex-1 min-w-0 w-full">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
+                  <span className="font-semibold text-sm sm:text-base break-words">
                     {user.firstName} {user.lastName}
                   </span>
                   <Badge variant={
                     user.role === "student" ? "default" : 
                     user.role === "alumni" ? "secondary" :
                     user.role === "admin" ? "outline" : "default"
-                  }>
+                  } className="text-xs shrink-0">
                     {user.role === "student" ? (
                       <>
                         <GraduationCap className="h-3 w-3 mr-1" />
@@ -183,20 +171,19 @@ export function UsersManagement() {
                     )}
                   </Badge>
                   {user.isActive === false && (
-                    <Badge variant="destructive" className="text-xs">
+                    <Badge variant="destructive" className="text-xs shrink-0">
                       Inactive
                     </Badge>
                   )}
                   {!user.emailVerified && (
-                    <Badge variant="outline" className="text-xs">
+                    <Badge variant="outline" className="text-xs shrink-0">
                       Unverified
                     </Badge>
                   )}
                 </div>
-                <p className="text-sm text-muted-foreground mt-1">{user.email}</p>
-              </div>
+                <p className="text-xs text-muted-foreground break-all">{user.email}</p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 sm:pl-2">
               {/* Deactivation Toggle */}
               <div className="flex items-center gap-2">
                 <Switch
@@ -205,7 +192,7 @@ export function UsersManagement() {
                   onCheckedChange={() => handleToggleActive(user.id, user.isActive !== false, isAdminList)}
                   disabled={isAdminList && user.role === "super-admin"}
                 />
-                <Label htmlFor={`active-${user.id}`} className="text-sm text-muted-foreground">
+                <Label htmlFor={`active-${user.id}`} className="text-xs text-muted-foreground whitespace-nowrap">
                   {user.isActive !== false ? "Active" : "Inactive"}
                 </Label>
               </div>
@@ -217,34 +204,39 @@ export function UsersManagement() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Users</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-lg sm:text-xl">Users</CardTitle>
+          <CardDescription className="text-xs sm:text-sm">
             Manage students and alumni accounts
           </CardDescription>
         </CardHeader>
       </Card>
 
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)} className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="all">All Users</TabsTrigger>
-          <TabsTrigger value="students">
-            <GraduationCap className="h-4 w-4 mr-2" />
-            Students
-          </TabsTrigger>
-          <TabsTrigger value="alumni">
-            <Briefcase className="h-4 w-4 mr-2" />
-            Alumni
-          </TabsTrigger>
-          {isSuperAdmin && (
-            <TabsTrigger value="admins">
-              <Shield className="h-4 w-4 mr-2" />
-              Admins
-            </TabsTrigger>
-          )}
-        </TabsList>
+        <ScrollArea className="w-full whitespace-nowrap">
+          <div className="flex w-max space-x-1">
+            <TabsList className="inline-flex w-max">
+              <TabsTrigger value="all" className="text-xs sm:text-sm whitespace-nowrap">All Users</TabsTrigger>
+              <TabsTrigger value="students" className="text-xs sm:text-sm whitespace-nowrap">
+                <GraduationCap className="h-4 w-4 mr-2" />
+                Students
+              </TabsTrigger>
+              <TabsTrigger value="alumni" className="text-xs sm:text-sm whitespace-nowrap">
+                <Briefcase className="h-4 w-4 mr-2" />
+                Alumni
+              </TabsTrigger>
+              {isSuperAdmin && (
+                <TabsTrigger value="admins" className="text-xs sm:text-sm whitespace-nowrap">
+                  <Shield className="h-4 w-4 mr-2" />
+                  Admins
+                </TabsTrigger>
+              )}
+            </TabsList>
+          </div>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
 
         <TabsContent value="all">
           <Card>
@@ -292,7 +284,7 @@ export function UsersManagement() {
                 <ThemedButton
                   onClick={() => setIsCreatingAdmin(true)}
                   leftIcon={Plus}
-                  className="mb-6"
+                  className="mb-4 sm:mb-6 w-full sm:w-auto"
                 >
                   Create Admin
                 </ThemedButton>
@@ -303,8 +295,8 @@ export function UsersManagement() {
                       <CardTitle>Create New Admin</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <form onSubmit={handleSubmit(handleCreateAdmin)} className="space-y-4">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <form onSubmit={handleSubmit(handleCreateAdmin)} className="space-y-3 sm:space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                           <TextInput
                             label="First Name"
                             placeholder="John"
@@ -336,10 +328,11 @@ export function UsersManagement() {
                           {...register("password")}
                           required
                         />
-                        <div className="flex gap-2">
+                        <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2">
                           <ThemedButton
                             type="submit"
                             loading={createAdmin.isPending}
+                            className="w-full sm:w-auto"
                           >
                             Create Admin
                           </ThemedButton>
@@ -350,6 +343,7 @@ export function UsersManagement() {
                               setIsCreatingAdmin(false)
                               reset()
                             }}
+                            className="w-full sm:w-auto"
                           >
                             Cancel
                           </ThemedButton>

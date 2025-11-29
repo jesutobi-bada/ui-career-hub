@@ -8,7 +8,8 @@ import { useIsJobSaved, useSaveJob, useUnsaveJob } from "@/lib/api/hooks/saved-j
 import { JobDetail } from "@/components/jobs/job-detail"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-
+import { ThemedLink } from "@/components/custom"
+import { ArrowLeft } from "lucide-react"
 export default function JobDetailPage() {
   const router = useRouter()
   const params = useParams()
@@ -94,6 +95,9 @@ export default function JobDetailPage() {
 
   return (
     <div className="space-y-6">
+      <ThemedLink variant="ghost" size="sm" width="fit" href="/jobs" leftIcon={ArrowLeft}>
+        Go back
+      </ThemedLink>
       <JobDetail
         job={job}
         onEdit={handleEdit}

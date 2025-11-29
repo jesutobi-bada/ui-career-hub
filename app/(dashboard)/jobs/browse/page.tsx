@@ -150,10 +150,10 @@ export default function BrowseJobsPage() {
   ].filter((f) => (Array.isArray(f) ? f.length > 0 : !!f)).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold">Browse Jobs</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold">Browse Jobs</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Discover job opportunities that match your skills and interests
         </p>
       </div>
@@ -184,12 +184,12 @@ export default function BrowseJobsPage() {
                 )}
               </ThemedButton>
             </SheetTrigger>
-            <SheetContent className="w-[400px] sm:w-[540px]">
+            <SheetContent className="w-[90vw] sm:w-[400px] md:w-[540px]">
               <SheetHeader>
                 <SheetTitle>Filter Jobs</SheetTitle>
               </SheetHeader>
               <ScrollArea className="flex-1">
-                <div className="px-6 py-6 space-y-6">
+                <div className="px-4 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
                   <div className="flex items-center gap-2">
                                       {/* Job Type */}
                   <div className="space-y-2 flex-1">
@@ -364,11 +364,11 @@ export default function BrowseJobsPage() {
         </div>
 
         {/* Sort and Active Filters */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex-1">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex-1 min-w-0">
             {hasFilters && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm text-muted-foreground">
+                <span className="text-xs sm:text-sm text-muted-foreground">
                   Active filters:
                 </span>
                 {jobType && (
@@ -427,7 +427,7 @@ export default function BrowseJobsPage() {
               </div>
             )}
           </div>
-          <div className="w-48">
+          <div className="w-full sm:w-48">
             <Select
               value={sortBy}
               onValueChange={(value) => {
@@ -435,7 +435,7 @@ export default function BrowseJobsPage() {
                 setPage(1);
               }}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -453,11 +453,10 @@ export default function BrowseJobsPage() {
       </div>
 
       {/* Jobs List */}
-      <div className="space-y-6 pt-5">
+      <div className="space-y-4 sm:space-y-6 pt-4 sm:pt-5">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-          {" "}
-          <h2 className="text-xl font-semibold">Available Jobs</h2>
-          <p>
+          <h2 className="text-lg sm:text-xl font-semibold">Available Jobs</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
             {pagination ? (
               <>
                 Showing {(page - 1) * 12 + 1} -{" "}

@@ -73,8 +73,6 @@ export function JobForm({
   })
 
   const deadline = watch("deadline")
-  const salaryMin = watch("salaryMin")
-  const salaryMax = watch("salaryMax")
 
   const handleDeadlineSelect = (date: Date | undefined) => {
     setValue("deadline", date ? new Date(date) : null, { shouldValidate: true })
@@ -90,10 +88,10 @@ export function JobForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
       {/* Basic Information */}
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Basic Information</h3>
+      <div className="space-y-3 sm:space-y-4">
+        <h3 className="text-base sm:text-lg font-semibold">Basic Information</h3>
 
         <div className="space-y-2">
           <Label htmlFor="title" className={errors.title ? "text-destructive" : ""}>
@@ -141,10 +139,10 @@ export function JobForm({
       </div>
 
       {/* Job Details */}
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Job Details</h3>
+      <div className="space-y-3 sm:space-y-4">
+        <h3 className="text-base sm:text-lg font-semibold">Job Details</h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div className="space-y-2">
             <Label htmlFor="jobType" className={errors.jobType ? "text-destructive" : ""}>
               Job Type <span className="text-destructive">*</span>
@@ -154,7 +152,7 @@ export function JobForm({
               control={control}
               render={({ field }) => (
                 <Select onValueChange={field.onChange} value={field.value}>
-                  <SelectTrigger id="jobType" className={cn(errors.jobType && "border-destructive")}>
+                  <SelectTrigger id="jobType" className={cn("w-full", errors.jobType && "border-destructive")}>
                     <SelectValue placeholder="Select job type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -211,10 +209,10 @@ export function JobForm({
       </div>
 
       {/* Compensation */}
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Compensation</h3>
+      <div className="space-y-3 sm:space-y-4">
+        <h3 className="text-base sm:text-lg font-semibold">Compensation</h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
           <div className="space-y-2">
             <Label htmlFor="salaryMin" className={errors.salaryMin ? "text-destructive" : ""}>
               Minimum Salary <span className="text-muted-foreground text-xs">(Optional)</span>
@@ -273,7 +271,7 @@ export function JobForm({
               control={control}
               render={({ field }) => (
                 <Select onValueChange={field.onChange} value={field.value}>
-                  <SelectTrigger id="currency" className={cn(errors.currency && "border-destructive")}>
+                  <SelectTrigger id="currency" className={cn("w-full", errors.currency && "border-destructive")}>
                     <SelectValue placeholder="Select currency" />
                   </SelectTrigger>
                   <SelectContent>
@@ -290,10 +288,10 @@ export function JobForm({
       </div>
 
       {/* Additional Information */}
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Additional Information</h3>
+      <div className="space-y-3 sm:space-y-4">
+        <h3 className="text-base sm:text-lg font-semibold">Additional Information</h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div className="space-y-2">
             <Label htmlFor="deadline" className={errors.deadline ? "text-destructive" : ""}>
               Application Deadline <span className="text-muted-foreground text-xs">(Optional)</span>
@@ -408,13 +406,14 @@ export function JobForm({
       </div>
 
       {/* Form Actions */}
-      <div className="flex items-center justify-end gap-4 pt-4 border-t">
+      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:gap-4 pt-4">
         {onCancel && (
           <ThemedButton
             type="button"
             variant="outline"
             onClick={onCancel}
             disabled={isLoading}
+            className="w-full sm:w-auto"
           >
             Cancel
           </ThemedButton>
@@ -423,6 +422,7 @@ export function JobForm({
           type="submit"
           loading={isLoading}
           disabled={isLoading}
+          className="w-full sm:w-auto"
         >
           {mode === "create" ? "Create Job" : "Update Job"}
         </ThemedButton>

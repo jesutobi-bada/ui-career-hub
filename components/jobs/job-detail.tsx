@@ -167,83 +167,90 @@ export function JobDetail({
     <div className="space-y-6">
       {/* Header */}
       <Card>
-        <CardHeader>
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-3">
-                <CardTitle className="text-2xl">{job.title}</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-3">
+                <CardTitle className="text-xl sm:text-2xl break-words">{job.title}</CardTitle>
                 {showActions && (
-                  <Badge variant={getStatusBadgeVariant(job.status)}>
+                  <Badge variant={getStatusBadgeVariant(job.status)} className="self-start sm:self-center shrink-0">
                     {job.status}
                   </Badge>
                 )}
               </div>
               {showCompanyInfo && (
                 <div 
-                  className="flex items-center gap-3 mb-3 cursor-pointer hover:opacity-80 transition-opacity"
+                  className="flex items-center gap-2 sm:gap-3 mb-3 cursor-pointer hover:opacity-80 transition-opacity"
                   onClick={handleEmployerClick}
                 >
-                  <Avatar className="h-10 w-10 border border-primary hover:border-primary transition-colors">
+                  <Avatar className="h-8 w-8 sm:h-10 sm:w-10 border border-primary hover:border-primary transition-colors shrink-0">
                     <AvatarImage src={employerAvatar || undefined} alt={companyName} />
-                    <AvatarFallback className="bg-white text-primary font-semibold">{getInitials()}</AvatarFallback>
+                    <AvatarFallback className="bg-white text-primary font-semibold text-xs sm:text-sm">{getInitials()}</AvatarFallback>
                   </Avatar>
-                  <div>
-                    <p className="font-medium hover:text-primary transition-colors">{companyName}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium hover:text-primary transition-colors truncate text-sm sm:text-base">{companyName}</p>
                     {/* For organizations, show company info; for individuals, show email */}
                     {typeof job.postedById !== "string" && (
                       <>
                         {job.postedById.companyName ? (
                           // For organizations, show position or website instead of personal email
                           job.postedById.position && (
-                            <p className="text-sm text-muted-foreground">{job.postedById.position}</p>
+                            <p className="text-xs sm:text-sm text-muted-foreground truncate">{job.postedById.position}</p>
                           )
                         ) : (
                           // For individuals, show email
-                          <p className="text-sm text-muted-foreground">{job.postedById.email}</p>
+                          <p className="text-xs sm:text-sm text-muted-foreground truncate">{job.postedById.email}</p>
                         )}
                       </>
                     )}
                   </div>
                 </div>
               )}
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <span className="capitalize flex items-center gap-2">
-                  <Briefcase className="h-4 w-4" />
-                  {job.jobType.replace("-", " ")}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
+                <span className="capitalize flex items-center gap-1.5 sm:gap-2">
+                  <Briefcase className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                  <span className="break-words">{job.jobType.replace("-", " ")}</span>
                 </span>
-                <span className="capitalize flex items-center gap-2">
-                  {React.createElement(getLocationIcon(job.location), { className: "h-4 w-4" })}
-                  {job.location.replace("-", " ")}
-                  {job.locationDetails && ` • ${job.locationDetails}`}
+                <span className="capitalize flex items-center gap-1.5 sm:gap-2">
+                  {React.createElement(getLocationIcon(job.location), { className: "h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" })}
+                  <span className="break-words">
+                    {job.location.replace("-", " ")}
+                    {job.locationDetails && ` • ${job.locationDetails}`}
+                  </span>
                 </span>
                 {job.salaryMin && (
-                  <span className="flex items-center gap-2">
-                    <Coins className="h-4 w-4" />
-                    {job.currency} {job.salaryMin.toLocaleString()}
-                    {job.salaryMax && ` - ${job.salaryMax.toLocaleString()}`}
+                  <span className="flex items-center gap-1.5 sm:gap-2">
+                    <Coins className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                    <span className="break-words">
+                      {job.currency} {job.salaryMin.toLocaleString()}
+                      {job.salaryMax && ` - ${job.salaryMax.toLocaleString()}`}
+                    </span>
                   </span>
                 )}
                 {job.deadline && (
                   <span className={cn(
-                    "flex items-center gap-2",
+                    "flex items-center gap-1.5 sm:gap-2",
                     isDeadlineNear && "text-destructive font-medium"
                   )}>
-                    <Calendar className="h-4 w-4" />
-                    Deadline: {new Date(job.deadline).toLocaleDateString()}
-                    {isDeadlineNear && " (Soon!)"}
+                    <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                    <span className="break-words">
+                      Deadline: {new Date(job.deadline).toLocaleDateString()}
+                      {isDeadlineNear && " (Soon!)"}
+                    </span>
                   </span>
                 )}
               </div>
             </div>
-            <div className="flex flex-col gap-2 shrink-0">
+            <div className="flex flex-col gap-2 shrink-0 w-full lg:w-auto">
               {showActions && onViewApplications && job.applicationCount > 0 && (
-                <Button variant="outline" onClick={onViewApplications}>
+                <Button variant="outline" onClick={onViewApplications} className="w-full lg:w-auto">
                   <Users className="mr-2 h-4 w-4" />
-                  View Applications ({job.applicationCount})
+                  <span className="hidden sm:inline">View Applications </span>
+                  <span>({job.applicationCount})</span>
                 </Button>
               )}
               {showActions && onEdit && (
-                <Button variant="outline" onClick={onEdit}>
+                <Button variant="outline" onClick={onEdit} className="w-full lg:w-auto">
                   Edit Job
                 </Button>
               )}
@@ -255,7 +262,7 @@ export function JobDetail({
                       size="icon"
                       onClick={onBookmark}
                       leftIcon={isSaved ? BookmarkCheck : Bookmark}
-                      className={cn("h-9.5 w-9.5 shadow-none border border-primary", isSaved && "text-white")}
+                      className={cn("h-9.5 w-9.5 shadow-none border border-primary shrink-0", isSaved && "text-white")}
                     />
                   )}
                   {onApply && (
@@ -268,17 +275,17 @@ export function JobDetail({
             </div>
           </div>
           {showActions && (
-            <div className="flex items-center gap-4 pt-2 border-t text-sm text-muted-foreground">
-              <span className="flex items-center gap-2">
-                <Eye className="h-4 w-4" />
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-3 sm:pt-4 border-t text-xs sm:text-sm text-muted-foreground mt-4">
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 {job.views || 0} views
               </span>
-              <span className="flex items-center gap-2">
-                <Users className="h-4 w-4" />
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 {job.applicationCount || 0} applications
               </span>
-              <span className="flex items-center gap-2">
-                <Clock className="h-4 w-4" />
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 Posted {new Date(job.createdAt).toLocaleDateString()}
               </span>
             </div>
@@ -296,7 +303,7 @@ export function JobDetail({
         </CardHeader>
         <CardContent>
           <div className="prose prose-sm max-w-none">
-            <p className="whitespace-pre-wrap">{job.description}</p>
+            <p className="whitespace-pre-wrap text-sm lg:text-base text-balance">{job.description}</p>
           </div>
         </CardContent>
       </Card>
@@ -311,7 +318,7 @@ export function JobDetail({
         </CardHeader>
         <CardContent>
           <div className="prose prose-sm max-w-none">
-            <p className="whitespace-pre-wrap">{job.requirements}</p>
+            <p className="whitespace-pre-wrap text-sm lg:text-base text-balance">{job.requirements}</p>
           </div>
         </CardContent>
       </Card>

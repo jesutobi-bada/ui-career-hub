@@ -171,10 +171,10 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold">Dashboard</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Welcome back, {profileData?.user?.firstName || session?.user?.name?.split(" ")[0] || "there"}!
         </p>
       </div>
@@ -188,7 +188,7 @@ export default function DashboardPage() {
         />
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
 
         {/* Jobs Card - Only for Alumni */}
         {session?.user?.role === "alumni" && (
@@ -377,13 +377,13 @@ export default function DashboardPage() {
 
       {/* Recommended Jobs - Only for Students */}
       {session?.user?.role === "student" && (
-        <div className="space-y-6 pt-6">
-          <div className="flex items-center justify-between">
-<div>
-<h2 className="text-xl font-semibold">Recommended Jobs</h2>
-<p className="text-muted-foreground">Latest job opportunities for you</p>
-</div>
-            <ThemedLink href="/jobs/browse" variant="outline" rightIcon={ArrowRight}>
+        <div className="space-y-4 sm:space-y-6 pt-4 sm:pt-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+            <div>
+              <h2 className="text-lg sm:text-xl font-semibold">Recommended Jobs</h2>
+              <p className="text-xs sm:text-sm text-muted-foreground">Latest job opportunities for you</p>
+            </div>
+            <ThemedLink href="/jobs/browse" variant="outline" rightIcon={ArrowRight} className="w-full sm:w-auto">
               View All
             </ThemedLink>
           </div>

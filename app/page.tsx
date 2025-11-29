@@ -10,19 +10,21 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* Navigation */}
-      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 bg-red-500">
-        <div className=" flex h-16 items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Briefcase className="h-5 w-5" />
+      <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="flex h-14 sm:h-16 items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-2 font-bold text-lg sm:text-xl">
+            <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Briefcase className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <span>UI Career Hub</span>
+            <span className="hidden sm:inline">UI Career Hub</span>
+            <span className="sm:hidden">UI Career</span>
           </Link>
-          <div className="flex items-center gap-4">
-            <ThemedLink href="/login" variant="ghost">
-              Sign In
+          <div className="flex items-center gap-2 sm:gap-4">
+            <ThemedLink href="/login" variant="ghost" className="text-sm sm:text-base">
+              <span className="hidden sm:inline">Sign In</span>
+              <span className="sm:hidden">Login</span>
             </ThemedLink>
-            <ThemedLink href="/register" variant="default">
+            <ThemedLink href="/register" variant="default" className="text-sm sm:text-base">
               Get Started
             </ThemedLink>
           </div>
@@ -30,29 +32,29 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b bg-gradient-to-br from-primary/5 via-background to-primary/5 py-20 md:py-32">
+      <section className="relative overflow-hidden border-b bg-gradient-to-br from-primary/5 via-background to-primary/5 py-12 sm:py-20 md:py-32">
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
-        <div className="relative z-10 px-4">
+        <div className="relative z-10 px-4 sm:px-6">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="mb-4" variant="secondary">
+            <Badge className="mb-4 text-xs sm:text-sm" variant="secondary">
               <Sparkles className="mr-2 h-3 w-3" />
               Your Career Journey Starts Here
             </Badge>
-            <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight px-2">
               Connect Students with{" "}
               <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
                 Opportunities
               </span>
             </h1>
-            <p className="mb-8 text-lg text-muted-foreground sm:text-xl md:max-w-2xl md:mx-auto">
+            <p className="mb-6 sm:mb-8 text-base sm:text-lg text-muted-foreground md:max-w-2xl md:mx-auto px-2">
               A platform designed to connect University of Ibadan students with job opportunities
               from the alumni community, helping you discover careers and advance your professional journey.
             </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <ThemedLink href="/register" variant="default" size="lg" rightIcon={ArrowRight}>
+            <div className="flex flex-col items-center justify-center gap-3 sm:gap-4 sm:flex-row px-2">
+              <ThemedLink href="/register" variant="default" size="lg" rightIcon={ArrowRight} className="w-full sm:w-auto">
                 Get Started Free
               </ThemedLink>
-              <ThemedLink href="/login" variant="outline" size="lg">
+              <ThemedLink href="/login" variant="outline" size="lg" className="w-full sm:w-auto">
                 Sign In
               </ThemedLink>
             </div>
@@ -61,17 +63,17 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-32 mx-auto">
-        <div className="px-4">
-          <div className="mx-auto mb-16 text-center">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+      <section className="py-12 sm:py-20 md:py-32 mx-auto">
+        <div className="px-4 sm:px-6">
+          <div className="mx-auto mb-8 sm:mb-16 text-center">
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
               Everything You Need to Succeed
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground px-4">
               Powerful features designed to help students find opportunities and employers find talent
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
             {[
               {
                 icon: Briefcase,
@@ -111,17 +113,17 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="border-t bg-muted/30 py-20 md:py-32">
-        <div className=" px-4">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+      <section className="border-t bg-muted/30 py-12 sm:py-20 md:py-32">
+        <div className="px-4 sm:px-6">
+          <div className="mx-auto mb-8 sm:mb-16 max-w-2xl text-center">
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
               How It Works
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground">
               Simple steps to connect students with opportunities
             </p>
           </div>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 sm:gap-12 md:grid-cols-3 max-w-6xl mx-auto">
             {[
               {
                 step: "01",
@@ -163,9 +165,9 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 md:py-32">
-        <div className=" px-4">
-          <div className="grid gap-8 md:grid-cols-3">
+      <section className="py-12 sm:py-20 md:py-32">
+        <div className="px-4 sm:px-6">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-3 max-w-5xl mx-auto">
             {[
               {
                 icon: Building2,
@@ -206,20 +208,20 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="border-t bg-gradient-to-br from-primary/10 via-background to-primary/5 py-20 md:py-32">
-        <div className=" px-4">
+      <section className="border-t bg-gradient-to-br from-primary/10 via-background to-primary/5 py-12 sm:py-20 md:py-32">
+        <div className="px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
               Ready to Start Your Career Journey?
             </h2>
-            <p className="mb-8 text-lg text-muted-foreground">
+            <p className="mb-6 sm:mb-8 text-base sm:text-lg text-muted-foreground px-2">
               Join hundreds of students and alumni already using UI Career Hub to connect and grow.
             </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <ThemedLink href="/register" variant="default" size="lg" rightIcon={ArrowRight}>
+            <div className="flex flex-col items-center justify-center gap-3 sm:gap-4 sm:flex-row px-2">
+              <ThemedLink href="/register" variant="default" size="lg" rightIcon={ArrowRight} className="w-full sm:w-auto">
                 Create Your Account
               </ThemedLink>
-              <ThemedLink href="/login" variant="outline" size="lg">
+              <ThemedLink href="/login" variant="outline" size="lg" className="w-full sm:w-auto">
                 Sign In
               </ThemedLink>
             </div>
@@ -228,23 +230,23 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t bg-muted/30 py-12">
-        <div className=" px-4">
+      <footer className="border-t bg-muted/30 py-8 sm:py-12">
+        <div className="px-4 sm:px-6">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Briefcase className="h-4 w-4" />
               </div>
-              <span className="font-semibold">UI Career Hub</span>
+              <span className="font-semibold text-sm sm:text-base">UI Career Hub</span>
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-muted-foreground text-center md:text-left">
               © {new Date().getFullYear()} UI Career Hub. All rights reserved.
             </p>
-            <div className="flex items-center gap-4">
-              <ThemedLink href="/login" variant="ghost" size="sm">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <ThemedLink href="/login" variant="ghost" size="sm" className="text-xs sm:text-sm">
                 Sign In
               </ThemedLink>
-              <ThemedLink href="/register" variant="ghost" size="sm">
+              <ThemedLink href="/register" variant="ghost" size="sm" className="text-xs sm:text-sm">
                 Register
               </ThemedLink>
             </div>

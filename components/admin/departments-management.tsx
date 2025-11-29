@@ -115,11 +115,11 @@ export function DepartmentsManagement() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Departments</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-lg sm:text-xl">Departments</CardTitle>
+          <CardDescription className="text-xs sm:text-sm">
             Manage departments available for student profiles
           </CardDescription>
         </CardHeader>
@@ -131,6 +131,7 @@ export function DepartmentsManagement() {
               reset()
             }}
             leftIcon={Plus}
+            className="w-full sm:w-auto"
           >
             Add Department
           </ThemedButton>
@@ -147,9 +148,9 @@ export function DepartmentsManagement() {
           <CardContent>
             <form
               onSubmit={handleSubmit(editingId ? handleUpdate : handleCreate)}
-              className="space-y-4"
+              className="space-y-3 sm:space-y-4"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-2">
                   <TextInput
                     label="Department Name"
@@ -193,10 +194,11 @@ export function DepartmentsManagement() {
                 <Label htmlFor="isActive">Active</Label>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2">
                 <ThemedButton
                   type="submit"
                   loading={createDepartment.isPending}
+                  className="w-full sm:w-auto"
                 >
                   {editingId ? "Update" : "Create"} Department
                 </ThemedButton>
@@ -208,6 +210,7 @@ export function DepartmentsManagement() {
                     setEditingId(null)
                     reset()
                   }}
+                  className="w-full sm:w-auto"
                 >
                   Cancel
                 </ThemedButton>
@@ -231,32 +234,33 @@ export function DepartmentsManagement() {
               {departments.map((dept) => (
                 <div
                   key={dept.id}
-                  className="flex items-center justify-between p-4 border rounded-lg"
+                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-2 p-2.5 sm:p-4 border rounded-lg"
                 >
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-muted-foreground" />
-                      <span className="font-semibold">{dept.name}</span>
-                      <span className="text-sm text-muted-foreground">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Building2 className="h-4 w-4 text-muted-foreground shrink-0" />
+                      <span className="font-semibold text-sm sm:text-base break-words">{dept.name}</span>
+                      <span className="text-xs sm:text-sm text-muted-foreground shrink-0">
                         ({dept.code})
                       </span>
                       {!dept.isActive && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-muted-foreground shrink-0">
                           (Inactive)
                         </span>
                       )}
                     </div>
                     {dept.description && (
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-xs sm:text-sm text-muted-foreground mt-1 break-words">
                         {dept.description}
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <ThemedButton
                       variant="ghost"
                       size="icon"
                       onClick={() => handleEdit(dept)}
+                      className="h-8 w-8 sm:h-9 sm:w-9"
                     >
                       <Edit className="h-4 w-4" />
                     </ThemedButton>
@@ -264,6 +268,7 @@ export function DepartmentsManagement() {
                       variant="ghost"
                       size="icon"
                       onClick={() => handleDeleteClick({ id: dept.id, name: dept.name })}
+                      className="h-8 w-8 sm:h-9 sm:w-9"
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </ThemedButton>

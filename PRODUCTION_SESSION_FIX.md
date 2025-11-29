@@ -160,3 +160,4 @@ If issues persist, check Vercel function logs:
 - Session strategy is JWT (stateless), so no database is needed for sessions
 
 
+

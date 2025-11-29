@@ -2,12 +2,16 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { JobForm } from "@/components/forms/job/job-form"
 import { useCreateJob } from "@/lib/api/hooks/job"
 import type { JobInput } from "@/lib/validations/job"
 import { SplashScreen } from "@/components/ui/splash-screen"
 import { useSession } from "next-auth/react"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft } from "lucide-react"
+import { ThemedLink } from "@/components/custom"
 
 export default function NewJobPage() {
   const router = useRouter()
@@ -41,29 +45,23 @@ export default function NewJobPage() {
 
   return (
     <div className="space-y-6">
+      <ThemedLink variant="ghost" size="sm" width="fit" href="/jobs" leftIcon={ArrowLeft}>
+        Go back
+      </ThemedLink>
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold">Create Job Posting</h1>
-        <p className="text-muted-foreground">
-          Post a new job opportunity for students and alumni
+        <h1 className="text-xl sm:text-2xl font-bold">Create Job Posting</h1>
+        <p className="text-xs sm:text-sm md:text-base text-muted-foreground">
+        Fill in the details for your job posting. You can save it as a draft and publish later.
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Job Details</CardTitle>
-          <CardDescription>
-            Fill in the details for your job posting. You can save it as a draft and publish later.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
           <JobForm
             onSubmit={handleSubmit}
             onCancel={handleCancel}
             isLoading={createJob.isPending}
             mode="create"
           />
-        </CardContent>
-      </Card>
+
     </div>
   )
 }

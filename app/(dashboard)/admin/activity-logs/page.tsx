@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Activity, Search } from "lucide-react"
+import { Activity, Search, ArrowLeft } from "lucide-react"
+import Link from "next/link"
 import { AdminActivityLogsList } from "@/components/admin/admin-activity-logs-list"
 
 export default function AdminActivityLogsPage() {
@@ -49,42 +50,46 @@ export default function AdminActivityLogsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="space-y-1">
-          <h1 className="text-3xl font-bold">Activity Logs</h1>
-          <p className="text-muted-foreground">
-            Track all platform activities and user actions
-          </p>
-        </div>
+    <div className="space-y-4 sm:space-y-6">
+      <Link href="/admin">
+        <Button variant="ghost" className="gap-2 -ml-2">
+          <ArrowLeft className="h-4 w-4" />
+          Go back
+        </Button>
+      </Link>
+      <div className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-bold">Activity Logs</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
+          Track all platform activities and user actions
+        </p>
       </div>
 
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-4">
             <div>
-              <CardTitle className="flex items-center gap-2">
-                <Activity className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <Activity className="h-4 w-4 sm:h-5 sm:w-5" />
                 System Activity
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-xs sm:text-sm">
                 View detailed logs of all user and system activities
               </CardDescription>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="flex items-center gap-2 flex-1 sm:flex-initial">
                 <Input
                   placeholder="User ID"
                   value={searchUserId}
                   onChange={(e) => setSearchUserId(e.target.value)}
-                  className="w-[200px]"
+                  className="w-full sm:w-[200px]"
                 />
-                <Button onClick={handleSearch} size="icon" variant="outline">
+                <Button onClick={handleSearch} size="icon" variant="outline" className="shrink-0">
                   <Search className="h-4 w-4" />
                 </Button>
               </div>
               <Select value={activityType} onValueChange={setActivityType}>
-                <SelectTrigger className="w-[200px]">
+                <SelectTrigger className="w-full sm:w-[200px]">
                   <SelectValue placeholder="Filter by type" />
                 </SelectTrigger>
                 <SelectContent>

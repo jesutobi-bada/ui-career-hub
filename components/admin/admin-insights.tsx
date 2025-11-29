@@ -46,7 +46,7 @@ export function AdminInsights({ period }: AdminInsightsProps) {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {[1, 2, 3, 4, 5, 6].map((i) => (
           <Card key={i}>
             <CardHeader>
@@ -102,20 +102,20 @@ export function AdminInsights({ period }: AdminInsightsProps) {
   ]
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {insights.map((insight) => {
           const Icon = insight.icon
           return (
             <Card key={insight.title}>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">{insight.title}</CardTitle>
-                <div className={`p-2 rounded-lg ${insight.bgColor}`}>
-                  <Icon className={`h-4 w-4 ${insight.color}`} />
+                <CardTitle className="text-xs sm:text-sm font-medium">{insight.title}</CardTitle>
+                <div className={`p-1.5 sm:p-2 rounded-lg ${insight.bgColor}`}>
+                  <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${insight.color}`} />
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{insight.value}</div>
+                <div className="text-xl sm:text-2xl font-bold">{insight.value}</div>
               </CardContent>
             </Card>
           )

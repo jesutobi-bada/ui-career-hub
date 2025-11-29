@@ -8,7 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Flag, Download, RefreshCw } from "lucide-react"
+import { Flag, Download, RefreshCw, ArrowLeft } from "lucide-react"
+import Link from "next/link"
 import { AdminReportsList } from "@/components/admin/admin-reports-list"
 import { useQuery } from "@tanstack/react-query"
 import axios from "axios"
@@ -80,41 +81,46 @@ export default function AdminReportsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="space-y-1">
-          <h1 className="text-3xl font-bold">Reports Management</h1>
-          <p className="text-muted-foreground">
-            Review and manage job reports
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            onClick={() => handleExport("reports")}
-            className="gap-2"
-          >
-            <Download className="h-4 w-4" />
-            Export Reports
-          </Button>
-        </div>
+    <div className="space-y-4 sm:space-y-6">
+      <Link href="/admin">
+        <Button variant="ghost" className="gap-2 -ml-2">
+          <ArrowLeft className="h-4 w-4" />
+          Go back
+        </Button>
+      </Link>
+      <div className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-bold">Reports Management</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
+          Review and manage job reports
+        </p>
+      </div>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-end gap-3 sm:gap-4">
+        <Button
+          variant="outline"
+          onClick={() => handleExport("reports")}
+          className="gap-2 w-full sm:w-auto"
+        >
+          <Download className="h-4 w-4" />
+          <span className="hidden sm:inline">Export Reports</span>
+          <span className="sm:hidden">Export</span>
+        </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-4">
             <div>
-              <CardTitle className="flex items-center gap-2">
-                <Flag className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <Flag className="h-4 w-4 sm:h-5 sm:w-5" />
                 Job Reports
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-xs sm:text-sm">
                 Review reported jobs and take appropriate action
               </CardDescription>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <Select value={reportType} onValueChange={setReportType}>
-                <SelectTrigger className="w-[180px]">
+                <SelectTrigger className="w-full sm:w-[180px]">
                   <SelectValue placeholder="Filter by type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -127,7 +133,7 @@ export default function AdminReportsPage() {
                 </SelectContent>
               </Select>
               <Select value={reportStatus} onValueChange={setReportStatus}>
-                <SelectTrigger className="w-[180px]">
+                <SelectTrigger className="w-full sm:w-[180px]">
                   <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
                 <SelectContent>

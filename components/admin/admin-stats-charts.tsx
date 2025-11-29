@@ -51,17 +51,19 @@ export function AdminStatsCharts({ period }: AdminStatsChartsProps) {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {[1, 2].map((i) => (
-          <Card key={i}>
-            <CardHeader>
-              <div className="h-6 bg-muted animate-pulse rounded w-32"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[300px] bg-muted animate-pulse rounded"></div>
-            </CardContent>
-          </Card>
-        ))}
+      <div className="overflow-x-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 min-w-[600px] lg:min-w-0">
+          {[1, 2].map((i) => (
+            <Card key={i} className="min-w-[300px]">
+              <CardHeader>
+                <div className="h-6 bg-muted animate-pulse rounded w-32"></div>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[300px] bg-muted animate-pulse rounded"></div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     )
   }
@@ -69,15 +71,16 @@ export function AdminStatsCharts({ period }: AdminStatsChartsProps) {
   if (!data) return null
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="overflow-x-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 min-w-[600px] lg:min-w-0">
       {/* Time Series Line Chart */}
-      <Card>
+      <Card className="min-w-[300px]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5" />
             Growth Over Time
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-xs sm:text-sm">
             Platform activity over the selected period
           </CardDescription>
         </CardHeader>
@@ -123,13 +126,13 @@ export function AdminStatsCharts({ period }: AdminStatsChartsProps) {
       </Card>
 
       {/* Job Status Breakdown */}
-      <Card>
+      <Card className="min-w-[300px]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5" />
             Job Status Breakdown
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-xs sm:text-sm">
             Distribution of jobs by status
           </CardDescription>
         </CardHeader>
@@ -147,13 +150,13 @@ export function AdminStatsCharts({ period }: AdminStatsChartsProps) {
       </Card>
 
       {/* Application Status Breakdown */}
-      <Card className="lg:col-span-2">
+      <Card className="lg:col-span-2 min-w-[300px]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5" />
             Application Status Breakdown
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-xs sm:text-sm">
             Distribution of applications by status
           </CardDescription>
         </CardHeader>
@@ -169,6 +172,7 @@ export function AdminStatsCharts({ period }: AdminStatsChartsProps) {
           </ResponsiveContainer>
         </CardContent>
       </Card>
+      </div>
     </div>
   )
 }

@@ -162,9 +162,9 @@ export function JobCard({
         job.status === "draft" && "opacity-75"
       )}
     >
-      <CardContent className="p-5">
+      <CardContent className="p-4 sm:p-5">
         {/* Top Row: Company Logo (left) and Bookmark (right) */}
-        <div className="flex items-start justify-between mb-4">
+        <div className="flex items-start justify-between mb-3 sm:mb-4">
           {showCompanyInfo && (
             <div
               className="flex gap-1 flex-col cursor-pointer hover:opacity-80 transition-opacity"
@@ -266,7 +266,7 @@ export function JobCard({
         {/* Job Title */}
         <h3
           className={cn(
-            "text-xl font-semibold mb-3 text-foreground",
+            "text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-foreground",
             onView && "cursor-pointer hover:text-primary transition-colors"
           )}
           onClick={handleView}
@@ -275,18 +275,18 @@ export function JobCard({
         </h3>
 
         {/* Job Description */}
-        <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+        <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
           {getBriefDescription(job.description)}
         </p>
 
         {/* Job Type and Location Pills */}
-        <div className="flex items-center gap-2 mb-6 flex-wrap">
-          <Badge variant="secondary">{formatJobType(job.jobType)}</Badge>
-          <Badge variant="secondary">{formatLocation(job.location)}</Badge>
+        <div className="flex items-center gap-2 mb-4 sm:mb-6 flex-wrap">
+          <Badge variant="secondary" className="text-xs">{formatJobType(job.jobType)}</Badge>
+          <Badge variant="secondary" className="text-xs">{formatLocation(job.location)}</Badge>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {onView && (
             <ThemedButton
               onClick={(e) => {
@@ -294,7 +294,7 @@ export function JobCard({
                 onView(job.id);
               }}
               width="full"
-              className="mt-auto"
+              className="mt-auto text-sm sm:text-base"
             >
               Details
             </ThemedButton>

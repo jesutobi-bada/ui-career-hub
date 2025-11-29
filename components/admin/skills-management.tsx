@@ -112,11 +112,11 @@ export function SkillsManagement() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Skills</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-lg sm:text-xl">Skills</CardTitle>
+          <CardDescription className="text-xs sm:text-sm">
             Manage skills available for student profiles
           </CardDescription>
         </CardHeader>
@@ -128,6 +128,7 @@ export function SkillsManagement() {
               reset()
             }}
             leftIcon={Plus}
+            className="w-full sm:w-auto"
           >
             Add Skill
           </ThemedButton>
@@ -142,9 +143,9 @@ export function SkillsManagement() {
           <CardContent>
             <form
               onSubmit={handleSubmit(editingId ? handleUpdate : handleCreate)}
-              className="space-y-4"
+              className="space-y-3 sm:space-y-4"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-2">
                   <TextInput
                     label="Skill Name"
@@ -177,10 +178,11 @@ export function SkillsManagement() {
                 <Label htmlFor="isActive">Active</Label>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2">
                 <ThemedButton
                   type="submit"
                   loading={createSkill.isPending || (editingId ? updateSkill.isPending : false)}
+                  className="w-full sm:w-auto"
                 >
                   {editingId ? "Update" : "Create"} Skill
                 </ThemedButton>
@@ -192,6 +194,7 @@ export function SkillsManagement() {
                     setEditingId(null)
                     reset()
                   }}
+                  className="w-full sm:w-auto"
                 >
                   Cancel
                 </ThemedButton>
@@ -215,34 +218,35 @@ export function SkillsManagement() {
               {skills.map((skill) => (
                 <div
                   key={skill.id}
-                  className="flex items-center justify-between p-4 border rounded-lg"
+                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-2 p-2.5 sm:p-4 border rounded-lg"
                 >
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <Award className="h-4 w-4 text-muted-foreground" />
-                      <span className="font-semibold capitalize">{skill.name}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Award className="h-4 w-4 text-muted-foreground shrink-0" />
+                      <span className="font-semibold capitalize text-sm sm:text-base break-words">{skill.name}</span>
                       {skill.category && (
-                        <span className="text-sm text-muted-foreground">
+                        <span className="text-xs sm:text-sm text-muted-foreground shrink-0">
                           ({skill.category})
                         </span>
                       )}
                       {!skill.isActive && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-muted-foreground shrink-0">
                           (Inactive)
                         </span>
                       )}
                       {skill.usageCount > 0 && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-muted-foreground shrink-0">
                           • {skill.usageCount} use{skill.usageCount !== 1 ? "s" : ""}
                         </span>
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <ThemedButton
                       variant="ghost"
                       size="icon"
                       onClick={() => handleEdit(skill)}
+                      className="h-8 w-8 sm:h-9 sm:w-9"
                     >
                       <Edit className="h-4 w-4" />
                     </ThemedButton>
@@ -250,6 +254,7 @@ export function SkillsManagement() {
                       variant="ghost"
                       size="icon"
                       onClick={() => handleDeleteClick({ id: skill.id, name: skill.name })}
+                      className="h-8 w-8 sm:h-9 sm:w-9"
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </ThemedButton>
