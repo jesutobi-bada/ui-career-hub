@@ -255,11 +255,11 @@ export function JobForm({
                 }
               })}
             />
-            {errors.salaryMax && (
+            {/* {errors.salaryMax && (
               <p className="text-sm font-medium text-destructive mt-1">
                 {errors.salaryMax.message}
               </p>
-            )}
+            )} */}
           </div>
 
           <div className="space-y-2">

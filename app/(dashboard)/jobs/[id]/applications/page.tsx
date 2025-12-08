@@ -87,7 +87,7 @@ export default function JobApplicationsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "awaiting-acceptance":
-        return "bg-green-100 text-green-800" // Offer sent, waiting for response
+        return "bg-green-100 text-green-800" 
       case "offer-accepted":
         return "bg-emerald-100 text-emerald-800"
       case "offer-rejected":
