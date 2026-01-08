@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { User,Settings, LogOut, LayoutDashboard, Menu, X, Bookmark, Briefcase, Home } from "lucide-react"
+import { User,Settings, LogOut, LayoutDashboard, Menu, X, Bookmark, Briefcase, Home, MessageSquare } from "lucide-react"
 import { signOut } from "next-auth/react"
 import { showToast } from "@/lib/toast"
 import { DashboardProvider, useDashboardContext } from "@/providers/dashboard-provider"
@@ -168,6 +168,14 @@ function DashboardLayoutContent({
                     </Link>
                   </>
                 )}
+                {(session?.user?.role !== "admin" && session?.user?.role !== "super-admin") && (
+                  <Link
+                    href="/contact"
+                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    Contact
+                  </Link>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
@@ -289,6 +297,20 @@ function DashboardLayoutContent({
                           >
                             <Briefcase className="h-5 w-5" />
                             My Jobs
+                          </Link>
+                        )}
+                        {(session?.user?.role !== "admin" && session?.user?.role !== "super-admin") && (
+                          <Link
+                            href="/contact"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                              pathname === "/contact"
+                                ? "bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                            }`}
+                          >
+                            <MessageSquare className="h-5 w-5" />
+                            Contact
                           </Link>
                         )}
                       </div>

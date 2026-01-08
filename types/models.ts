@@ -39,6 +39,12 @@ export type ReportType = "spam" | "inappropriate" | "fraudulent" | "misleading" 
 // Report Status
 export type ReportStatus = "pending" | "reviewed" | "resolved" | "dismissed"
 
+// Feedback Types
+export type FeedbackType = "general" | "sexual-assault" | "harassment" | "technical-issue" | "suggestion" | "complaint" | "other"
+
+// Feedback Status
+export type FeedbackStatus = "pending" | "reviewed" | "resolved" | "dismissed"
+
 // Activity Types
 export type ActivityType =
   | "user-login"
@@ -54,6 +60,8 @@ export type ActivityType =
   | "admin-action"
   | "report-submit"
   | "report-resolve"
+  | "feedback-submit"
+  | "feedback-resolve"
 
 // Base User Interface
 export interface IUser extends Document {
@@ -252,5 +260,22 @@ export interface IActivityLog extends Document {
   ipAddress: string | null
   userAgent: string | null
   createdAt: Date
+}
+
+// Feedback Interface
+export interface IFeedback extends Document {
+  _id: Types.ObjectId
+  submittedBy: Types.ObjectId | null // null for anonymous feedback
+  type: FeedbackType
+  subject: string
+  message: string
+  email: string | null // Optional email for anonymous users
+  status: FeedbackStatus
+  reviewedBy: Types.ObjectId | null
+  reviewedAt: Date | null
+  response: string | null // Admin response to the feedback
+  priority: "low" | "medium" | "high" | "urgent"
+  createdAt: Date
+  updatedAt: Date
 }
 

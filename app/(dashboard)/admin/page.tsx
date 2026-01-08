@@ -10,7 +10,8 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { 
   Activity,
   Flag,
-  Settings
+  Settings,
+  MessageSquare
 } from "lucide-react"
 import { AdminStatsOverview } from "@/components/admin/admin-stats-overview"
 import { AdminStatsCharts } from "@/components/admin/admin-stats-charts"
@@ -85,7 +86,7 @@ export default function AdminDashboardPage() {
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-4 sm:mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-6">
           <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => router.push("/admin/reports")}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -93,6 +94,15 @@ export default function AdminDashboardPage() {
                 Reports
               </CardTitle>
               <CardDescription>Manage job reports</CardDescription>
+            </CardHeader>
+          </Card>
+          <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => router.push("/admin/feedback")}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MessageSquare className="h-5 w-5" />
+                Feedback
+              </CardTitle>
+              <CardDescription>Review user feedback</CardDescription>
             </CardHeader>
           </Card>
           <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => router.push("/admin/activity-logs")}>

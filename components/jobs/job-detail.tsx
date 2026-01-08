@@ -6,7 +6,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import {
   Briefcase,
   MapPin,
@@ -248,7 +247,7 @@ export function JobDetail({
                 </Button>
               )}
               {!showActions && (onApply || onBookmark) && job.status === "active" && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-col lg:flex-row">
                   {onBookmark && (
                     <ThemedButton
                       variant={isSaved ? "default" : "outline"}
@@ -354,7 +353,7 @@ export function JobDetail({
       {!showActions && (
         <Card>
           <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between flex-col lg:flex-row">
               {onApply && job.status === "active" ? (
                 <>
                   <div>

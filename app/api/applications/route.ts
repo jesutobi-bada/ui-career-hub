@@ -45,25 +45,30 @@ export async function GET(request: NextRequest) {
     // Students can only see their own applications
     if (isStudent) {
       query.applicantId = token.id
-    }
-
-    // Filter by jobId if provided (for employers/admins)
-    if (jobId && !isStudent) {
-      // Check if user owns the job or is admin
-      const job = await Job.findById(jobId).lean()
-      if (!job) {
-        return NextResponse.json({ error: "Job not found" }, { status: 404 })
+      
+      // 🔧 FIX: Students can also filter by jobId to check if they applied
+      if (jobId) {
+        query.jobId = jobId
       }
+    } else {
+      // Filter by jobId if provided (for employers/admins)
+      if (jobId) {
+        // Check if user owns the job or is admin
+        const job = await Job.findById(jobId).lean()
+        if (!job) {
+          return NextResponse.json({ error: "Job not found" }, { status: 404 })
+        }
 
-      const isOwner = job.postedById.toString() === token.id
-      if (!isOwner && !isAdmin) {
-        return NextResponse.json(
-          { error: "You don't have permission to view applications for this job" },
-          { status: 403 }
-        )
+        const isOwner = job.postedById.toString() === token.id
+        if (!isOwner && !isAdmin) {
+          return NextResponse.json(
+            { error: "You don't have permission to view applications for this job" },
+            { status: 403 }
+          )
+        }
+
+        query.jobId = jobId
       }
-
-      query.jobId = jobId
     }
 
     // Filter by status if provided
@@ -360,4 +365,3 @@ export async function POST(request: NextRequest) {
     return handleApiError(error)
   }
 }
-

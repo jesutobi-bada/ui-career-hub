@@ -111,15 +111,25 @@ export function useHasApplied(jobId: string | null, options?: { enabled?: boolea
     jobId ? `/applications?jobId=${jobId}` : "",
     {
       enabled: options?.enabled !== false && !!jobId,
+      // Force fresh data
+      staleTime: 0,
+      refetchOnMount: "always",
+      refetchOnWindowFocus: false,
       select: (data) => {
         // Check if there are any applications for this job
         const response = data as unknown as ApplicationsResponse
-        return { hasApplied: response.applications?.length > 0 || false }
+        const hasApplied = response.applications?.length > 0 || false
+        
+        // Debug logging (remove in production)
+        console.log('useHasApplied - jobId:', jobId)
+        console.log('useHasApplied - applications:', response.applications)
+        console.log('useHasApplied - hasApplied:', hasApplied)
+        
+        return { hasApplied }
       },
     }
   )
 }
-
 /**
  * Create a new application
  */

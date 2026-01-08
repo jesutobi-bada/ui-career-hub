@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { useRouter, useParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { useJob } from "@/lib/api/hooks/job"

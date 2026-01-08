@@ -10,6 +10,7 @@ export { default as Department } from "./Department"
 export { default as Skill } from "./Skill"
 export { default as Report } from "./Report"
 export { default as ActivityLog } from "./ActivityLog"
+export { default as Feedback } from "./Feedback"
 
 // NextAuth models
 export { default as Account } from "./Account"
@@ -29,6 +30,7 @@ export type {
   ISkill,
   IReport,
   IActivityLog,
+  IFeedback,
   IAccount,
   ISession,
   IVerificationToken,
